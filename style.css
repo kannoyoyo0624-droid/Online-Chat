@@ -1,0 +1,713 @@
+:root {
+  --accent1: #ff7eb3;
+  --accent2: #7af0ff;
+  --bg-dark: radial-gradient(circle at top left, #0b0b10, #15151a, #0f0f12);
+  --bg-light: radial-gradient(circle at top left, #ffffff, #f0f0f4, #fafafa);
+  --panel-dark: #1e1e22;
+  --panel-light: #ffffff;
+  --text-dark: #ffffff;
+  --text-light: #222222;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  transition: 0.4s;
+}
+
+body.theme-light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* ===== タイトルバー ===== */
+
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+  max-width: 850px;
+  margin: 40px auto 30px;
+}
+
+.titlebar h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: inherit; /* グラデ無し */
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.btn.small {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.theme-dark .btn.small {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-light .btn.small {
+  background: rgba(0, 0, 0, 0.05);
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+  margin-left: 5%;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== ニックネーム設定 ===== */
+
+.setup {
+  text-align: center;
+  width: 90%;
+  max-width: 700px;
+  margin: 60px auto;
+  background: var(--panel-dark);
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+}
+
+.theme-light .setup {
+  background: var(--panel-light);
+}
+
+/* 旧指定も残す（他画面の汎用） */
+input[type="text"] {
+  width: 60%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* ニックネーム入力（見やすく） */
+#nickname {
+  width: min(520px, 92%);
+  height: 46px;
+  font-size: 18px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  box-sizing: border-box;
+}
+
+#nickname:focus {
+  outline: none;
+  border: 1px solid rgba(122, 240, 255, 0.65);
+  box-shadow: 0 0 0 4px rgba(122, 240, 255, 0.12);
+}
+
+.theme-light #nickname {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* 絵文字 */
+.emoji-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+.emoji-item {
+  font-size: 1.8rem;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.emoji-item:hover {
+  transform: scale(1.1);
+}
+
+.emoji-item.selected {
+  transform: scale(1.2);
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+}
+
+/* 次へ */
+.start-btn {
+  margin-top: 30px;
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== 1ボタンUI：アイコン選択＋プレビュー ===== */
+
+.icon-area {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-preview-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.theme-light .icon-preview-wrap {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.icon-preview {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.icon-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1ボタン */
+.icon-upload {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.icon-upload:hover {
+  transform: scale(1.05);
+}
+
+/* 本物のinputは隠す */
+.icon-upload input {
+  display: none;
+}
+
+.icon-hint {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* ===== ルームカード ===== */
+
+.room-container {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.room {
+  width: 230px;
+  height: 120px;
+  background: var(--panel-dark);
+  border-radius: 18px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+  position: relative;
+}
+
+.theme-light .room {
+  background: var(--panel-light);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.room:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(255, 126, 179, 0.4);
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: white;
+}
+
+.room .name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.delete-btn,
+.edit-btn {
+  position: absolute;
+  top: 8px;
+  font-size: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: none;
+}
+
+.delete-btn {
+  right: 10px;
+  color: #ff7e7e;
+}
+.edit-btn {
+  left: 10px;
+  color: #7af0ff;
+}
+
+/* ===== チャット ===== */
+
+.chat-container {
+  width: 90%;
+  max-width: 850px;
+  height: 65vh;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--panel-dark);
+  overflow-y: auto;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+}
+
+.theme-light .chat-container {
+  background: var(--panel-light);
+}
+
+/* ===== チャット入力欄 ===== */
+
+.chat-input {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 850px;
+  margin: 20px auto 40px;
+  background: var(--panel-dark);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.theme-light .chat-input {
+  background: var(--panel-light);
+}
+
+.chat-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.chat-input button {
+  border: none;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: white;
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ===== 管理者スイッチ（ライトで黒文字） ===== */
+
+.toggle-container {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  z-index: 20;
+  color: var(--text-dark);
+}
+
+.theme-light .toggle-container {
+  color: var(--text-light);
+}
+
+.switch {
+  position: relative;
+  width: 50px;
+  height: 28px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #777;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background: #4caf50;
+}
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* ===== モーダル ===== */
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(2px);
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px 30px;
+  width: 320px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  color: #222;
+  text-align: center;
+}
+
+.modal-card h3 {
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.modal-card input {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.modal-card button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-ok {
+  background: #4caf50;
+  color: #fff;
+}
+.modal-cancel {
+  background: #ccc;
+}
+
+.modal-msg {
+  font-size: 0.9rem;
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* ===== 画像送信ボタン／チャット内画像 ===== */
+
+#imgBtn {
+  border: none;
+  background: transparent;
+  font-size: 1.4rem;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.message img {
+  max-width: 220px;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+/* ===== 画像トリミングモーダル ===== */
+
+.crop-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  backdrop-filter: blur(2px);
+}
+
+.crop-card {
+  width: min(520px, 92vw);
+  background: var(--panel-dark);
+  color: var(--text-dark);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.theme-light .crop-card {
+  background: var(--panel-light);
+  color: var(--text-light);
+}
+
+.crop-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.crop-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  touch-action: none;
+}
+
+.theme-light .crop-stage {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.crop-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.crop-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.crop-controls input[type="range"] {
+  flex: 1;
+}
+
+.crop-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.crop-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.crop-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.theme-light .crop-cancel {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.crop-ok {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+}
+
+/* =========================================================
+   ここから：チャット表示（最終採用版）
+   ========================================================= */
+
+/* 行：相手は左，自分は右（row-reverseで右側になる） */
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+/* 相手＝左 */
+.message.other {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+/* 自分＝右 */
+.message.self {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+/* 本文ブロック */
+.msg-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: none;
+}
+
+/* 自分側の本文ブロックは右揃え */
+.message.self .msg-body {
+  align-items: flex-end;
+}
+
+/* アイコン：大きめ */
+.message .icon {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  display: grid;
+  place-items: center;
+  margin: 0 6px;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.message .icon img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 吹き出し：大きめ，最大幅は「反対側アイコン手前」まで */
+.message .bubble {
+  font-size: 1.1rem;
+  padding: 12px 16px;
+  border-radius: 18px;
+  width: fit-content;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-break: normal;
+
+  /* 反対側アイコン手前で止める */
+  max-width: calc(100% - 90px);
+}
+
+/* 自分の吹き出し色 */
+.message.self .bubble {
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  color: #fff;
+}
+
+/* 相手の吹き出し色 */
+.message.other .bubble {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.theme-light .message.other .bubble {
+  background: rgba(0, 0, 0, 0.05);
+  color: #000;
+}
+
+/* 名前（必要なら表示） */
+.msg-name {
+  font-size: 0.95rem;
+  margin: 0 0 4px 0;
+}
+
+/* 時刻・既読：必ず吹き出し直下 */
+.message .msg-body > div:last-child {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  align-self: inherit; /* selfは右，otherは左 */
+}
+/* ===== アイコン画像サイズ統一（JSのclass対応） ===== */
+.avatar-img{
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+/* ===== 吹き出しの折り返しを自然に ===== */
+.message .bubble{
+  white-space: pre-wrap !important;
+  word-break: normal !important;
+}
