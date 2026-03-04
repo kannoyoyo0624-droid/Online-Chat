@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>オンラインチャット ver.FINAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+  <!-- アプリ本体 -->
+  <div id="app"></div>
+
+  <!-- 管理者スイッチ -->
+  <div class="toggle-container">
+    <label id="adminLabel">管理者：OFF</label>
+    <label class="switch">
+      <input type="checkbox" id="adminSwitch">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <!-- メインJS -->
+  <script src="main.js"></script>
+</body>
+</html>
